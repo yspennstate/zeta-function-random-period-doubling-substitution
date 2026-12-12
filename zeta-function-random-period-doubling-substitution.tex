@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{The zeta function of the random period-doubling substitution}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rust and Spindeler computed the first terms of the Artin--Mazur zeta function of the random period-doubling
+substitution $0\mapsto\{01,10\}$, $1\mapsto00$, and asked for an effective method to compute zeta functions of
+primitive random substitutions; Rust later tabulated the periodic points of this substitution through period $42$.
+For this substitution we give an explicit Euler product whose exponents are finite sums
+of dyadic window tests, and a second formula for the exponents through ranks of binary matrices. The zeta function is
+not rational. The number $N_n$ of points of period $n$ vanishes unless $3$ divides $n$, satisfies
+$\limsup_{n\to\infty}N_n^{1/n}=2^{2/3}$, and along $n=3\cdot2^k$ grows like $2^k\,2^{2n/3}$ up to a positive constant.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\vartheta$ be the random substitution $0\mapsto\{01,10\}$, $1\mapsto\{00\}$, in which each occurrence of a letter
+is replaced independently, at each iteration. Write $X$ for the set of sequences in $\{0,1\}^{\mathbb Z}$ whose finite
+factors occur in some realization of an iterate of a single letter. Let $\sigma$ be the left shift, $\Fix(\sigma^n)$
+its set of points fixed by $\sigma^n$, $N_n=|\Fix(\sigma^n)|$ for $n\ge 1$, and
+$\zeta(z)=\exp(\sum_{n\ge1}N_nz^n/n)$, where $z$ is a formal variable.
+
+Random substitutions and their subshifts were studied systematically by Rust and Spindeler \cite{rs}. At the end of
+Section~7 of \cite{rs} they compute the first terms of the zeta function of this random period-doubling substitution
+by ad hoc methods, write that they have no method for determining arbitrarily large terms, and ask whether there is an
+effective method for calculating the zeta function of a primitive random substitution (Question~44 in the arXiv
+version). Rust \cite[Theorem~37]{rust} gave a decision procedure for
+periodic blocks of compatible random substitutions with disjoint images. For the random period-doubling substitution he
+computed the periodic blocks of length $2p$ from those of length $p$ by applying the substitution and taking cyclic
+permutations, bounded $N_{2p}$ in terms of $N_p$, and tabulated $N_p$ and the orbit counts through $p=42$
+\cite[Example~39]{rust}. Theorem~\ref{thm:main} below gives a closed formula for $N_n$ as a finite sum for every $n$,
+and an Euler product for $\zeta$; for $n\le27$ the values agree with the table of \cite[Example~39]{rust}. We also determine the
+growth of $N_n$ and show that $\zeta$ is not rational.
+
+For a positive multiple $n$ of $3$, write $n=2^v q$ with $q$ odd and set
+$t=\ord_q(2)$, the least positive integer with $2^t\equiv1\pmod q$.
+For each $j$ with $1\le j\le v+t-1$, let $r_j$ be the least nonnegative
+residue of $2^j$ modulo $n$, and set $g_j=2^{\min(j,v)}$. View
+$\mathbb Z/n\mathbb Z$ as the index set of a cyclic word. For a subset
+$I$ of this set and index $i$, put
+\[
+ w_{i,j}(I)=\sum_{h=0}^{r_j-1}\ind\{i+h\in I\},
+ \qquad
+ P_a(I)=\prod_{j=1}^{v+t-1}\;\prod_{\substack{0\le i<n\\i\equiv a\pmod{g_j}}}
+ \ind\!\left\{\left\lfloor\frac{r_j}{3}\right\rfloor\le w_{i,j}(I)
+            \le\left\lceil\frac{r_j}{3}\right\rceil\right\}.
+\]
+Here $i+h$ is read modulo $n$, $a$ ranges from $0$ to $2^v-1$, and
+$\ind\{E\}$ is the indicator of $E$. Define the finite sum
+\begin{equation}\label{eq:C}
+ C(n)=\sum_{\substack{I\subseteq\mathbb Z/n\mathbb Z\\ |I|=n/3}}
+       \left(1-\prod_{a=0}^{2^v-1}(1-P_a(I))\right).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1$, $N_n=0$ if $3\nmid n$ and $N_n=C(n)$ otherwise.
+With $\mu$ the M\"obius function, the zeta series has the closed form
+\begin{equation}\label{eq:zeta}
+ \boxed{\displaystyle
+ \zeta(z)=\prod_{m=1}^{\infty}(1-z^{3m})^{-\frac{1}{3m}
+              \sum_{d\mid m}\mu(m/d)C(3d)}.}
+\end{equation}
+The product is formal, with nonnegative integer orbit counts as the
+negatives of its exponents. The series is not a rational function.
+\end{theorem}
+
+\section{The finite count}
+\begin{lemma}\label{lem:tiles}
+An image of $b\in\{0,1\}$ under $j$ iterations has length $2^j$ and
+one-population
+\begin{equation}\label{eq:weight}
+ W_j(b)=\frac{2^j+(-1)^j(3b-1)}{3}.
+\end{equation}
+A word of length $2^j$ is an image of a letter if and only if each of
+its aligned subblocks of length $2^\ell$ has one-population in
+$\{W_\ell(0),W_\ell(1)\}$, for every $0\le\ell\le j$.
+\end{lemma}
+\begin{proof}
+Each zero in a word contributes one $1$ to an image and each one
+contributes zero, so $W_{j+1}(b)=2^j-W_j(b)$ and $W_0(b)=b$.
+This gives \eqref{eq:weight}. It implies that at finite depth the
+populations depend on the initial letter; the proportion of ones tends to $1/3$.
+
+The block condition is necessary by the nested decomposition into
+letter images. For sufficiency, induct on $j$, starting with $j=0$.
+The two halves are images of their respective letters by induction.
+Their total population takes three distinct values according as the
+sum of these two letters is $0$, $1$, or $2$, since
+$W_{j-1}(1)-W_{j-1}(0)=(-1)^{j-1}$. The first two values are
+$W_j(1)$ and $W_j(0)$, as the pairs $00$ and $01$ are images of $1$
+and $0$. Thus a permitted total excludes the pair $11$. Each allowed
+pair is the image of exactly one letter, completing the induction.
+\end{proof}
+
+Every periodic point has density of ones $1/3$. In fact, for a fixed
+$j$, a sufficiently long legal factor sits in an image at depth at
+least $j$. Partition the occurrence into full length-$2^j$ images and
+at most two boundary pieces of total length less than $2^{j+1}$.
+Each full image has deviation from density $1/3$ of at most
+$2/(3\cdot 2^j)$ by \eqref{eq:weight}. Let the factor length tend to
+infinity along multiples of the period and then let $j$ tend to
+infinity. Hence if $\sigma^n x=x$, its length-$n$ block has exactly
+$n/3$ ones, and $N_n=0$ if $3\nmid n$.
+
+Fix a cyclic word of length $n$ with support $I$ of size $n/3$ and
+repeat it on $\mathbb Z$. Suppose first the repeated word is in $X$.
+Take a factor of length $(n+1)2^{v+t}$ and an occurrence in an image of
+one letter. The depth of the image is at least $v+t$. For each
+$1\le j\le v+t-1$, the occurrence contains at least $n$ consecutive
+full depth-$j$ blocks. Their starts are in a single residue class
+modulo $2^j$ in the coordinates of the repeated word. Reduced modulo
+$n$, they cover the entire class modulo $g_j$, since adding $2^j$
+modulo $n$ has orbit size $n/g_j$. All levels use the origin of the
+same image. Thus the residue of that origin modulo $2^v$ gives a
+single $a$ valid at every tested level. By \eqref{eq:weight}, the
+allowed populations at depth $j$ are the floor and ceiling of
+$2^j/3$. Removing full circuits of length $n$ subtracts $n/3$ per
+circuit from the window population and from both bounds. The
+remaining interval has length $r_j$, giving $P_a(I)=1$.
+
+Conversely, suppose $P_a(I)=1$. Align all levels on the integer line
+using starts $a$ modulo $2^j$ at depth $j$. At depths $j\ge v$ the
+modulus $g_j$ stays equal to $2^v$ and $2^{j+t}\equiv2^j\pmod n$,
+since both $2^v$ and $q$ divide $2^j(2^t-1)$. Thus the finite tests
+imply the population condition at all depths. If $v=0$, the repeated
+residue at $j=0$ supplies a trivial test of length one. By
+Lemma~\ref{lem:tiles}, every aligned block of length $2^j$ is an image
+of a letter, and its depth-$j$ label is unique by \eqref{eq:weight}.
+For an arbitrary finite factor, choose $2^j$ at least its length. The
+factor meets at most two aligned depth-$j$ blocks, including when it
+straddles the common origin. All four binary pairs are legal. For
+example, $\vartheta^3(0)$ contains the realization $01100100$, which
+contains all four pairs. Any selected realizations of the depth-$j$
+images of a legal pair occur together in an iterate of a letter, by
+independence of the substitutions in that pair. A single block can
+also be extended to two by taking its neighboring block. Therefore
+the factor is legal and the repeated word is in $X$.
+
+The coordinates $0,\ldots,n-1$ distinguish fixed points even when the
+least period is smaller than $n$. The factor
+$1-\prod_a(1-P_a(I))$ counts such a point once. This proves the
+fixed-point formula. If $O_m$ is the number of shift orbits of least
+period $3m$, then $C(3m)=\sum_{d\mid m}3d O_d$. M\"obius inversion gives
+$O_m=(3m)^{-1}\sum_{d\mid m}\mu(m/d)C(3d)$. The formal logarithm of the
+product \eqref{eq:zeta} has coefficient $N_n/n$ at degree $n$, because
+an orbit of least period $3m$ contributes at exactly its multiples.
+This proves the product formula. The values $C(3)=3$, $C(6)=15$, $C(9)=21$ and $C(12)=375$ give the orbit counts $1,2,2,30$ and
+\[
+ \log\zeta(z)=z^3+\tfrac52z^6+\tfrac73z^9+\tfrac{125}4z^{12}+\cdots.
+\]
+
+\section{A binary-rank formula}
+The following finite sum gives an alternative evaluation of $C(n)$
+in \eqref{eq:zeta}. Keep the definitions of $n,v,q,t$ above. For
+$a\in\{0,\ldots,2^v-1\}$, form a set $H_a$ of events, one for each
+$r=0,\ldots,v+t$ and each residue $i\equiv a\pmod{2^{\min(r+1,v)}}$.
+An event consists of the following two equations in the $n$ variables
+$x_i$ over the field $\mathbb F_2$ of two elements, with all subscripts
+reduced modulo $n$.
+\begin{equation}\label{eq:event}
+ \sum_{h=0}^{2^r-1}x_{i+h}=\ind\{r=0\},
+ \qquad
+ \sum_{h=0}^{2^r-1}x_{i+2^r+h}=\ind\{r=0\}.
+\end{equation}
+For any set $B$ of events, let $M_B$ be the coefficient matrix and
+$[M_B\mid b_B]$ the augmented matrix, including both rows of each
+selected event. With $H_A=\bigcup_{a\in A}H_a$, the sum is
+\begin{equation}\label{eq:rank}
+ C(n)=\sum_{\varnothing\ne A\subseteq\{0,\ldots,2^v-1\}}
+        \;\sum_{B\subseteq H_A}
+        (-1)^{|A|+|B|+1}
+        \ind\{\rank M_B=\rank[M_B\mid b_B]\}\,
+        2^{n-\rank M_B}.
+\end{equation}
+The empty system has rank zero.
+
+To verify the formula, use the unique parent of each valid pair. Its
+letter is $1+x_i+x_{i+1}$ in $\mathbb F_2$. If all merges below depth
+$r\ge1$ are valid, the depth-$r$ letter at a block is $1$ plus the
+parity of the original population in that block. The depth-one case
+is the pair rule. In the induction step the two added constants from
+the child letters cancel. These identities define candidate parent
+letters on every block, and avoiding a merger of two letters $1$ at
+all levels ensures by induction that all the candidates are actual
+parents. The event \eqref{eq:event} is exactly such a forbidden
+merger, with the two original bits used when $r=0$.
+
+For $r\ge v+1$, replacing $r$ by $r+t$ preserves $2^r$ modulo $2n$.
+Consequently the parity sums and their start residues in
+\eqref{eq:event} remain the same. The tested levels include all
+preperiodic levels and one complete set of periodic levels, including
+$r=v+1,\ldots,v+t$. If a sequence is legal, a long occurrence in a
+single image supplies one common alignment through depth $v+t+1$.
+For instance, a length $(n+1)2^{v+t+1}$ occurrence covers every
+attainable start residue at every tested depth. Conversely, avoiding
+all events for an alignment gives valid blocks at all depths, and
+the legal-pair argument proves that every finite factor is legal.
+This derivation requires no population restriction on the $n$ bits.
+Inclusion--exclusion over the successful alignments gives the sum over
+nonempty $A$ in \eqref{eq:rank}. Inclusion--exclusion over the events
+to avoid in $H_A$ gives the sum over $B$. Consistent systems have
+$2^{n-\rank M_B}$ solutions and inconsistent ones have zero.
+
+\section{Growth and nonrationality}
+Set $R=2^{2/3}$. The topological entropy of $X$ is $\tfrac23\log2$ by Baake, Spindeler and Strungaru
+\cite{BSS} (see also \cite[Section~5]{rs}), so $R=e^{h_{\mathrm{top}}(X)}$. A point of period $n$ is determined by a
+legal word of length $n$, so $\limsup_n N_n^{1/n}\le R$ is immediate; the content of this section is the lower bound
+and the size of $N_n$ along $n=3\cdot2^k$. If $3\mid m$, a fixed point of period dividing $2m$
+has a legal decomposition at at least one of the two pair offsets.
+Its parent at that offset is fixed by $\sigma^m$ and lies in $X$.
+Indeed the alignments above provide nested decompositions at all
+depths, which descend to the parent after removing the first level.
+The same legal-pair argument applies to that parent. Conversely any
+selected image of a point in $X$ lies in $X$, since each of its finite
+factors is contained in a selected image of a finite legal factor.
+For each offset there are exactly $N_m 2^{2m/3}=N_m R^m$ distinct
+images of $m$-periodic parents, using one choice per parent zero and
+extending the choices $m$-periodically. Distinct choices or parents
+give distinct words at that offset, since the image pairs identify
+their parent and orientation. The two offsets together contain
+exactly the fixed points of $\sigma^{2m}$.
+
+Write $D_{2m}$ for the cardinality of the intersection of the two
+sets. Every point in the intersection has no cyclic $11$, since a
+pair starting at each position is read by one of the offsets. For a
+fixed parent, consider a run of $\ell$ consecutive zeros. An image
+$01$ followed by an image $10$ produces $11$, so the number of
+possible orientations in the run is at most $\ell+1$. This follows
+because the run consists of some copies of $10$ followed by some
+copies of $01$. There is at least one parent one and hence there is
+no circular run lacking an endpoint. The runs are in the $m/3$ gaps
+between parent ones; let $\ell_b$ be the length of the run in gap
+$b$, allowing zero. Then $\sum_b(\ell_b+1)=m$ and the
+arithmetic--geometric mean inequality gives $\prod_b(\ell_b+1)\le
+3^{m/3}$. Counting at one offset yields
+\begin{equation}\label{eq:overlap}
+ 0\le D_{2m}\le 3^{m/3}N_m,\qquad
+ N_{2m}=2R^m N_m-D_{2m}.
+\end{equation}
+
+For odd $n$ a legal alignment tests every cyclic adjacent pair,
+since multiples of $2$ cover all residues modulo $n$. When $3\mid n$,
+choose and mark one of the $n/3$ ones. A choice of its position and a
+composition of the $2n/3$ zeros into $n/3$ positive gaps uniquely
+specify the word with marked one. Thus
+\[
+ N_n\le\frac{n}{n/3}\binom{2n/3-1}{n/3-1}
+     =\frac32\binom{2n/3}{n/3}\le\frac32 R^n.
+\]
+The even upper bound in \eqref{eq:overlap}, iterated to the odd part,
+gives $N_n\le\frac32\,2^v R^n\le\frac32 n R^n$.
+
+All three cyclic words of length $3$ and weight one satisfy the
+tests in \eqref{eq:C}, so $N_3=3$. For $n_k=3\cdot2^k$, put
+$u_k=N_{n_k}/(2^kR^{n_k})$. From \eqref{eq:overlap},
+\[
+ \left(1-\tfrac12(3/4)^{2^k}\right)u_k\le u_{k+1}\le u_k.
+\]
+The factors on the left are positive and their deficits are summable,
+so the infinite product of these factors is positive. For example,
+$-\log(1-x)\le 2x$ for $0\le x\le1/2$. Hence $u_k$ decreases to a
+positive limit. The upper bound for all $n$ and the subsequence
+$n_k$ imply $\limsup_{n\to\infty}N_n^{1/n}=R$, and $N_{n_k}/R^{n_k}$
+diverges.
+
+If $\zeta$ were rational, factoring over $\mathbb C$ and using
+$\zeta(0)=1$ would give $\zeta(z)=\prod_l(1-\lambda_l z)^{-e_l}$
+with distinct nonzero $\lambda_l$ and nonzero integers $e_l$, indexed
+by a finite set. Then
+\[
+ z\frac{\zeta'(z)}{\zeta(z)}=\sum_{n\ge1}N_n z^n
+    =\sum_l\frac{e_l\lambda_l z}{1-\lambda_l z}.
+\]
+Each factor contributes a simple pole at $1/\lambda_l$, where all
+other summands are regular. The power series on the left has radius
+$1/R$, so $\max_l|\lambda_l|=R$. Coefficient comparison then gives
+$|N_n|\le R^n\sum_l |e_l|$ for every $n$, a contradiction. This
+completes the proof of Theorem~\ref{thm:main}.
+
+
+\section{Open problems}
+\begin{enumerate}
+\item \emph{Other random substitutions.} Question~44 of \cite{rs} asks for an effective method for every primitive
+random substitution. For primitive compatible random substitutions, periodic points exist only when the expansion factor is an integer
+\cite[Section~3]{rust}; for the
+random Fibonacci substitution there are none, and $\zeta=1$. The proof here uses constant length $2$ and disjoint images,
+so that legality of a periodic word is a finite family of tests on aligned dyadic blocks with a common alignment. For a
+compatible random substitution with disjoint images, an integer expansion factor and images of different lengths, the
+blocks of a decomposition are no longer aligned on a fixed grid. Is its zeta function given by a similar Euler product,
+and can it be rational?
+\item \emph{Analytic nature.} Nonrationality follows from the growth of $N_n$ along $n=3\cdot2^k$ alone. Is $\zeta$
+algebraic or D-finite, and does it have the circle $|z|=2^{-2/3}$ as a natural boundary? The window formula gives no
+functional equation for $C(n)$.
+\item \emph{The constant.} The normalised counts $u_k=N_{3\cdot2^k}/(2^k2^{2^{k+1}})$ decrease to a positive limit.
+Is the limit given by a closed form, and does $N_n/2^{2n/3}$ converge along the odd multiples of $3$? The binomial
+bound for odd $n$ is only an upper bound, since it ignores the window tests at depths at least two.
+\item \emph{Complexity.} The window formula sums over $\binom{n}{n/3}$ supports and the rank formula over
+$2^{2^v}$ alignments and subsets of events. Can $N_n$ be computed in time polynomial in $n$, for instance by a transfer
+matrix on the dyadic levels, which the common alignment of all levels makes nonlocal?
+\item \emph{Larger alphabets.} The rank formula rests on the parent labels $1+x_i+x_{i+1}$ being affine over
+$\mathbb F_2$. For which random substitutions of constant length with disjoint images are the parent labels affine over
+a finite field, so that the same method gives an explicit Euler product?
+\end{enumerate}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which the question of Rust and Spindeler \cite{rs} was taken. Three AI sessions
+worked on it: two OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a
+second Claude model acting as reviewer. One Codex session proposed and wrote the proof and the exhaustive check script;
+the other refereed it from the manuscript alone, rederived the argument and wrote an independent check. The Claude
+session compared the statements of \cite{rs} and \cite{rust} with the sources, wrote the present text and formulated the
+open problems. No proof assistant was used. The human author directed and authorized the final release of this paper,
+stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Code availability}
+\begin{sloppypar}
+The script \texttt{check\_counts.py} in the repository of this paper computes $N_n$ for $n\le27$ by the window tests,
+compares each test with inverse substitution, and with the language of $\vartheta$ through length $12$, and compares
+$N_n$ with the values in \cite[Example~39]{rust}. It also checks the overlap bound and, for $n\le6$, the rank formula.
+\end{sloppypar}
+
+\begin{thebibliography}{9}
+\bibitem{rust}
+D.~Rust, \emph{Periodic points in random substitution subshifts}, Monatsh.\ Math.\ \textbf{193} (2020), 683--704.
+\url{https://doi.org/10.1007/s00605-020-01458-9}
+
+\bibitem{BSS}
+M.~Baake, T.~Spindeler and N.~Strungaru, \emph{Diffraction of compatible random substitutions in one dimension},
+Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1031--1071. \url{https://doi.org/10.1016/j.indag.2018.05.008}
+
+\bibitem{rs}
+D.~Rust and T.~Spindeler, \emph{Dynamical systems arising from random substitutions}, Indag.\ Math.\ (N.S.)
+\textbf{29} (2018), 1131--1155. \url{https://doi.org/10.1016/j.indag.2018.05.013}; arXiv:1707.09836.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
