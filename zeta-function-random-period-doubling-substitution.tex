@@ -33,9 +33,9 @@ Let $\vartheta$ be the random substitution $0\mapsto\{01,10\}$, $1\mapsto\{00\}$
 is replaced independently, at each iteration. Write $X$ for the set of sequences in $\{0,1\}^{\mathbb Z}$ whose finite
 factors occur in some realization of an iterate of a single letter. Let $\sigma$ be the left shift, $\Fix(\sigma^n)$
 its set of points fixed by $\sigma^n$, $N_n=|\Fix(\sigma^n)|$ for $n\ge 1$, and
-$\zeta(z)=\exp(\sum_{n\ge1}N_nz^n/n)$, where $z$ is a formal variable.
+$\zeta(z)=\exp(\sum_{n\ge1}N_nz^n/n)$, where $z$ is a formal variable. This is the Artin--Mazur zeta function \cite{AM}; for a shift of finite type it is rational \cite[Section~6.4]{LM}.
 
-Random substitutions and their subshifts were studied systematically by Rust and Spindeler \cite{rs}. At the end of
+Random substitutions and their subshifts were studied systematically by Rust and Spindeler \cite{rs}; Godr\`eche and Luck \cite{GL} had earlier introduced the random Fibonacci substitution. The topological entropy of their subshifts was studied by Gohlke \cite{G20} and Mitchell \cite{M24}, and the questions of when they are of finite type, when they are topologically mixing and what their automorphism groups are, in \cite{GRS19}, \cite{MRST} and \cite{FRS}. At the end of
 Section~7 of \cite{rs} they compute the first terms of the zeta function of this random period-doubling substitution
 by ad hoc methods, write that they have no method for determining arbitrarily large terms, and ask whether there is an
 effective method for calculating the zeta function of a primitive random substitution (Question~44 in the arXiv
@@ -318,14 +318,16 @@ a finite field, so that the same method gives an explicit Euler product?
 \end{enumerate}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which the question of Rust and Spindeler \cite{rs} was taken. Three AI sessions
-worked on it: two OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a
-second Claude model acting as reviewer. One Codex session proposed and wrote the proof and the exhaustive check script;
-the other refereed it from the manuscript alone, rederived the argument and wrote an independent check. The Claude
-session compared the statements of \cite{rs} and \cite{rust} with the sources, wrote the present text and formulated the
-open problems. No proof assistant was used. The human author directed and authorized the final release of this paper,
-stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of Rust and Spindeler \cite{rs} was taken, and directed the work of the agents. The first terms of $\zeta$ are due to Rust and Spindeler \cite{rs}, and the table of periodic points used as a check is Rust's \cite{rust}. Results known before this work are those cited; the remaining results are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. One Codex
+agent proposed and wrote the proof and the exhaustive check script; the other refereed it from the manuscript alone,
+rederived the argument and wrote an independent check. A Claude Opus 5.5 agent, which consulted a second Claude model
+acting as reviewer, compared the statements of \cite{rs} and \cite{rust} with the sources, wrote the present text and
+formulated the open problems. No proof assistant was used. The author directed and authorized the release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly
 responsibility.
 
 \section*{Declaration of competing interest}
@@ -351,7 +353,7 @@ compares each test with inverse substitution, and with the language of $\varthet
 $N_n$ with the values in \cite[Example~39]{rust}. It also checks the overlap bound and, for $n\le6$, the rank formula.
 \end{sloppypar}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{rust}
 D.~Rust, \emph{Periodic points in random substitution subshifts}, Monatsh.\ Math.\ \textbf{193} (2020), 683--704.
 \url{https://doi.org/10.1007/s00605-020-01458-9}
@@ -363,6 +365,30 @@ Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1031--1071. \url{https://doi.org/10.10
 \bibitem{rs}
 D.~Rust and T.~Spindeler, \emph{Dynamical systems arising from random substitutions}, Indag.\ Math.\ (N.S.)
 \textbf{29} (2018), 1131--1155. \url{https://doi.org/10.1016/j.indag.2018.05.013}; arXiv:1707.09836.
+
+\bibitem{AM}
+M.~Artin and B.~Mazur, \emph{On periodic points}, Ann.\ of Math.\ (2) \textbf{81} (1965), 82--99. \url{https://doi.org/10.2307/1970384}
+
+\bibitem{LM}
+D.~Lind and B.~Marcus, \emph{An Introduction to Symbolic Dynamics and Coding}, 2nd ed., Cambridge University Press, Cambridge, 2021. \url{https://doi.org/10.1017/9781108899727}
+
+\bibitem{GL}
+C.~Godr\`eche and J.~M.~Luck, \emph{Quasiperiodicity and randomness in tilings of the plane}, J.\ Stat.\ Phys.\ \textbf{55} (1989), 1--28. \url{https://doi.org/10.1007/BF01042590}
+
+\bibitem{G20}
+P.~Gohlke, \emph{Inflation word entropy for semi-compatible random substitutions}, Monatsh.\ Math.\ \textbf{192} (2020), 93--110. \url{https://doi.org/10.1007/s00605-020-01380-0}
+
+\bibitem{M24}
+A.~Mitchell, \emph{On word complexity and topological entropy of random substitution subshifts}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{152} (2024), 4361--4377. \url{https://doi.org/10.1090/proc/16893}
+
+\bibitem{GRS19}
+P.~Gohlke, D.~Rust and T.~Spindeler, \emph{Shifts of finite type and random substitutions}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{39} (2019), 5085--5103. \url{https://doi.org/10.3934/dcds.2019206}
+
+\bibitem{MRST}
+E.~Miro, D.~Rust, L.~Sadun and G.~Tadeo, \emph{Topological mixing of random substitutions}, Israel J.\ Math.\ \textbf{255} (2023), 123--153. \url{https://doi.org/10.1007/s11856-022-2406-3}
+
+\bibitem{FRS}
+R.~Fokkink, D.~Rust and V.~Salo, \emph{Automorphism groups of random substitution subshifts}, Indag.\ Math.\ (N.S.) \textbf{35} (2024), 931--958. \url{https://doi.org/10.1016/j.indag.2023.08.006}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
