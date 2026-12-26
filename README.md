@@ -12,7 +12,7 @@ Rust and Spindeler computed the first terms of the Artin--Mazur zeta function of
 
 ## Files
 
-- `zeta-function-random-period-doubling-substitution.tex`, `zeta-function-random-period-doubling-substitution.pdf`: the paper.
+- `zeta-function-random-period-doubling-substitution.tex`, [`zeta-function-random-period-doubling-substitution.pdf`](zeta-function-random-period-doubling-substitution.pdf): the paper.
 - `check_counts.py`: computes $N_n$ for $n\le 27$ by the window tests, compares each test with inverse substitution and (through length 12) with the language of the substitution, compares $N_n$ with the values tabulated by Rust (2020), and checks the overlap bound and, for $n\le6$, the rank formula. Python 3, standard library only:
 
 ```
